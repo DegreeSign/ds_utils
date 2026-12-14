@@ -58,7 +58,7 @@ Or load it in the browser straight from a CDN:
 
 ```html
 <script 
-  src="https://cdn.jsdelivr.net/npm/@degreesign/utils@1.1.0/dist/browser/degreesign.min.js"
+  src="https://cdn.jsdelivr.net/npm/@degreesign/utils@1.1.1/dist/browser/degreesign.min.js"
 ></script>
 ```
 
