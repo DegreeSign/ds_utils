@@ -1,6 +1,6 @@
 # DegreeSign Utils SDK
 
-**A zero-dependency TypeScript utility toolkit for numbers, arrays, statistics, forecasting, dates, objects, IDs and cryptography — one import for browser and Node.js.**
+**A zero-dependency TypeScript utility toolkit for numbers, arrays, statistics, forecasting, dates, objects, IP addresses, IDs and cryptography — one import for browser and Node.js.**
 
 [![npm version](https://img.shields.io/npm/v/@degreesign/utils.svg)](https://www.npmjs.com/package/@degreesign/utils)
 [![license](https://img.shields.io/npm/l/@degreesign/utils.svg)](./LICENSE)
@@ -16,11 +16,13 @@ anywhere JavaScript does — browsers, Node.js, React, Vue, Svelte and vanilla p
 ## Table of Contents
 - [Why DegreeSign Utils SDK?](#why-degreesign-utils-sdk)
 - [Installation](#installation)
+- [Demo](#demo)
 - [Quick Start](#quick-start)
 - [Array & Statistics](#array--statistics)
 - [Forecasting](#forecasting)
 - [Objects](#objects)
 - [Numbers](#numbers)
+- [IP Addresses](#ip-addresses)
 - [Time & Date](#time--date)
 - [IDs & Crypto](#ids--crypto)
 - [API Helpers](#api-helpers)
@@ -36,7 +38,7 @@ anywhere JavaScript does — browsers, Node.js, React, Vue, Svelte and vanilla p
 - **Universal** — the same API in the browser (`dsUtils` global, UMD) and Node.js (CommonJS).
 - **Tree-shakeable** — import only what you use.
 - **Defensive by design** — invalid input returns a safe fallback instead of throwing.
-- **Broad coverage** — math, statistics, forecasting, dates, numbers, objects, secure IDs and async helpers in one place.
+- **Broad coverage** — math, statistics, forecasting, dates, numbers, objects, IP addresses, secure IDs and async helpers in one place.
 
 ## Installation
 Install with your package manager of choice:
@@ -56,15 +58,21 @@ Or load it in the browser straight from a CDN:
 
 ```html
 <script 
-  src="https://cdn.jsdelivr.net/npm/@degreesign/utils@1.0.5/dist/browser/degreesign.min.js"
+  src="https://cdn.jsdelivr.net/npm/@degreesign/utils@1.1.0/dist/browser/degreesign.min.js"
 ></script>
 ```
 
 In the browser the library is exposed as the global object `dsUtils`.
 
+## Demo
+
+Open the [live showcase](https://degreesign.github.io/ds_utils/) to paste a numeric
+series and read the sum, mean, max and projected next values with the browser build.
+The page also links the [architecture map](https://degreesign.github.io/ds_utils/architecture.html).
+
 ## Quick Start
 ```ts
-import { sumArr, getMean, rNum, addCom, forecastNext, dateStandard, idRandLong } from "@degreesign/utils";
+import { sumArr, getMean, rNum, addCom, forecastNext, dateStandard, idRandLong, ipCanonical } from "@degreesign/utils";
 
 sumArr([1, 2, 3]);                          // 6
 getMean([1, 2, 3, 4]);                      // 2.5
@@ -73,6 +81,7 @@ addCom(1234567);                            // "1,234,567"
 forecastNext({ currentPeriod: [10, 12, 15], steps: 2 }); // next 2 projected values
 dateStandard(Date.now());                   // "2026-09-22"
 idRandLong(12);                             // random 12-character ID
+ipCanonical("::ffff:1.2.3.4");              // "1.2.3.4"
 ```
 
 In the browser via the CDN build:
@@ -133,6 +142,18 @@ Round, format and analyse numeric values.
 | `nTxtAr` | Number words `zero` through `ten`. |
 | `priceVariations(numbersWeights)` | Keep prices within 5% of the weighted median. |
 | `sharpeRatio({ assetPrices, minExpectedReturn })` | Sharpe ratio from a price series. |
+
+## IP Addresses
+Canonicalise, validate, split and compare IP addresses in the browser and Node.js.
+
+| Function | Description |
+| --- | --- |
+| `ipCanonical(ip)` | Canonical key for an IPv4 or IPv6 address (`::ffff:` mapped to IPv4), or `""` when invalid. |
+| `ipValid(ip)` | Whether an address is valid; narrows the type to `string`. |
+| `ipArray(ips)` | Split a comma-separated chain into canonical addresses (max 64). |
+| `ipNumber(ip)` | Numeric value of an IPv4 address, `NaN` when invalid. |
+| `ipPrivate(ip)` | Whether an address is loopback, private or link-local. |
+| `ipRangeMatch({ ip, range })` | Whether an address matches an IPv4 CIDR range or one exact address. |
 
 ## Time & Date
 Timestamps, duration constants and human-readable date formats (UTC where noted).

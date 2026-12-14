@@ -1,5 +1,7 @@
 # Agent Rules
 
+On start load `coding` and `npm` skills from `npx @degreesign/skills` (likely already installed)
+
 ## Code style, formatting & patterns
 - Always match the style, formatting and patterns of the surrounding code.
 - `src/utils/arrays.ts` uses a single comma-chained `const` declaration; keep new

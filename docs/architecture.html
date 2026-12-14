@@ -421,12 +421,12 @@
 // ignore lists source paths the coverage check should skip.
 const MAP = {
     name: `@degreesign/utils`,
-    subtitle: `fifty-four helpers behind one dependency-free entry`,
+    subtitle: `sixty helpers behind one dependency-free entry`,
     root: `entry.exports`,
     flow: `main`,
     intro: `Bands run top to bottom in dependency order. The app calls one`
         + ` helper, the entry re-exports every helper and type, and the math,`
-        + ` time, object, identity and async modules do the work.`,
+        + ` address, time, object, identity and async modules do the work.`,
     ignore: [],
 };
 
@@ -456,26 +456,32 @@ const BANDS = [
         color: `#2f6b52`,
     },
     {
+        id: `ip`,
+        title: `4 · ip addresses`,
+        hint: `canonicalise and range-check`,
+        color: `#4a6b6b`,
+    },
+    {
         id: `record`,
-        title: `4 · time & objects`,
+        title: `5 · time & objects`,
         hint: `stamps and stored state`,
         color: `#4a5d7a`,
     },
     {
         id: `identity`,
-        title: `5 · identity & async`,
+        title: `6 · identity & async`,
         hint: `ids, crypto and cache timing`,
         color: `#7a4b5d`,
     },
     {
         id: `types`,
-        title: `6 · shared types`,
+        title: `7 · shared types`,
         hint: `the shapes every module accepts`,
         color: `#5c574f`,
     },
     {
         id: `build`,
-        title: `7 · build`,
+        title: `8 · build`,
         hint: `two bundles, one tarball`,
         color: `#6b6b4a`,
     },
@@ -501,9 +507,10 @@ const step = (ids, text) => ({ ids, text });
 // One entry per source, test or build file. loc is the real line count.
 // An external boundary such as a host app sets external to true and loc to 0.
 f(`host`, `host`, `consumer app`, `consumer app`, 0, true);
-f(`entry`, `entry`, `index.ts`, `src/index.ts`, 81);
+f(`entry`, `entry`, `index.ts`, `src/index.ts`, 89);
 f(`arrays`, `math`, `arrays.ts`, `src/utils/arrays.ts`, 255);
 f(`numbers`, `math`, `numbers.ts`, `src/utils/numbers.ts`, 152);
+f(`ip`, `ip`, `ip.ts`, `src/utils/ip.ts`, 141);
 f(`time`, `record`, `time.ts`, `src/utils/time.ts`, 133);
 f(`objects`, `record`, `objects.ts`, `src/utils/objects.ts`, 91);
 f(`ids`, `identity`, `ids.ts`, `src/utils/ids.ts`, 94);
@@ -518,8 +525,8 @@ f(`pkg`, `build`, `package.json`, `package.json`, 63);
 n(`host`, `consumer`, 0, `your app`,
     `import { … } from "@degreesign/utils"`,
     `Imports the named helpers and owns every argument it passes.`);
-n(`entry`, `exports`, 9, `public exports`,
-    `54 helpers · 11 types`,
+n(`entry`, `exports`, 10, `public exports`,
+    `60 helpers · 11 types`,
     `The barrel that re-exports the whole public surface of the package.`);
 n(`arrays`, `sumArr`, 8, `sumArr`,
     `(arr: number[]) => number`,
@@ -590,6 +597,30 @@ n(`numbers`, `sharpeRatio`, 115, `sharpeRatio`,
 n(`numbers`, `isEven`, 140, `isEven`,
     `(num: number) => boolean`,
     `Whether a number divides by two.`);
+n(`ip`, `ipOctetValue`, 17, `ipOctetValue`,
+    `(octet: string) => number`,
+    `Octet value, with -1 for anything out of range.`);
+n(`ip`, `ipv4Mapped`, 23, `ipv4Mapped`,
+    `(ip: string) => string`,
+    `Dotted IPv4 form of a mapped IPv6 address.`);
+n(`ip`, `ipCanonical`, 34, `ipCanonical`,
+    `(ip?: string) => string`,
+    `Canonical key for an IPv4 or IPv6 address, empty when invalid.`);
+n(`ip`, `ipValid`, 59, `ipValid`,
+    `(ip?: string) => ip is string`,
+    `Whether an address is valid, narrowing the type.`);
+n(`ip`, `ipArray`, 61, `ipArray`,
+    `(ips: string) => string[]`,
+    `Split a comma-separated chain into canonical addresses.`);
+n(`ip`, `ipNumber`, 77, `ipNumber`,
+    `(ip: string) => number`,
+    `Numeric value of an IPv4 address, NaN when invalid.`);
+n(`ip`, `ipPrivate`, 94, `ipPrivate`,
+    `(ip: string) => boolean`,
+    `Whether an address is loopback, private or link-local.`);
+n(`ip`, `ipRangeMatch`, 101, `ipRangeMatch`,
+    `({ ip, range }) => boolean`,
+    `Whether an address matches an IPv4 CIDR range or one address.`);
 n(`time`, `tN`, 4, `tN`,
     `() => number`,
     `Current timestamp in milliseconds.`);
@@ -768,6 +799,12 @@ e(`entry.exports`, `numbers.pNum`, `build`);
 e(`entry.exports`, `numbers.isEven`, `build`);
 e(`entry.exports`, `numbers.priceVariations`, `build`);
 e(`entry.exports`, `numbers.sharpeRatio`, `build`);
+e(`entry.exports`, `ip.ipCanonical`, `build`);
+e(`entry.exports`, `ip.ipValid`, `build`);
+e(`entry.exports`, `ip.ipArray`, `build`);
+e(`entry.exports`, `ip.ipNumber`, `build`);
+e(`entry.exports`, `ip.ipPrivate`, `build`);
+e(`entry.exports`, `ip.ipRangeMatch`, `build`);
 e(`entry.exports`, `time.oneSec`, `build`);
 e(`entry.exports`, `time.oneMin`, `build`);
 e(`entry.exports`, `time.oneHr`, `build`);
@@ -833,6 +870,13 @@ e(`numbers.adjNum`, `numbers.rNum`, `call`);
 e(`numbers.zNum`, `numbers.adjNum`, `call`);
 e(`numbers.rNum`, `numbers.sNum`, `call`);
 e(`numbers.priceVariations`, `types.DoubleNumbers`, `type`);
+
+e(`ip.ipValid`, `ip.ipCanonical`, `call`);
+e(`ip.ipArray`, `ip.ipCanonical`, `call`);
+e(`ip.ipCanonical`, `ip.ipOctetValue`, `call`);
+e(`ip.ipCanonical`, `ip.ipv4Mapped`, `call`);
+e(`ip.ipNumber`, `ip.ipOctetValue`, `call`);
+e(`ip.ipRangeMatch`, `ip.ipNumber`, `call`);
 
 e(`time.tmUTC`, `time.addZ`, `call`);
 e(`time.tmAP`, `time.addZ`, `call`);

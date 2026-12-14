@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!--
+        Showcase page for @degreesign/utils. Styles live in showcase.css and
+        behaviour lives in showcase.js beside this file.
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DegreeSign Utils — the helpers you keep rewriting, in one import</title>
+    <meta name="description" content="A zero-dependency TypeScript utility SDK: 54 helpers for numbers, arrays, statistics, forecasting, dates, objects, IP addresses, IDs and crypto. Browser and Node.js, 4.5 KB gzipped.">
+    <meta name="theme-color" content="#f4efe5">
+    <link rel="canonical" href="https://degreesign.github.io/ds_utils/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:title" content="DegreeSign Utils — the helpers you keep rewriting, in one import">
+    <meta property="og:description" content="54 typed, defensive helpers for numbers, arrays, forecasts, dates, objects, IP addresses, IDs and crypto. Zero runtime dependencies, 4.5 KB gzipped.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DegreeSign Utils">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What is @degreesign/utils?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "It is a zero-dependency TypeScript utility SDK with 54 helpers for numbers, arrays, statistics, forecasting, dates, objects, IP addresses, IDs and crypto, released under the MIT licence."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does it work in the browser and Node.js?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. It ships a UMD browser build that exposes the global dsUtils and a CommonJS build for Node.js, with TypeScript declarations for both."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does it add dependencies to my project?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. There are zero runtime dependencies. The browser bundle is 15.2 KB minified and 4.5 KB gzipped."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I import only the helpers I need?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. Every helper is a named export, so you import the names you call and leave the rest out."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What happens with invalid input?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "The helpers return a safe fallback instead of throwing: an empty array sums to 0, an invalid IP becomes an empty string and a forecast with fewer than two points falls back to the mean."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What does it not do?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "It is not a framework, an HTTP client or a state manager. Its forecast is a bounded trend projection, not a predictive model."
+                    }
+                }
+            ]
+        }
+    </script>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="./showcase.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="hero" id="top">
+        <div class="shell hero-grid">
+            <div class="hero-copy">
+                <a class="brand hero-brand" href="#top" aria-label="DegreeSign Utils home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="3.5" width="11" height="14" rx="2"></rect>
+                            <rect x="4" y="6.5" width="11" height="14" rx="2"></rect>
+                            <path d="M7 11h5M7 14h5M7 17h3"></path>
+                        </svg>
+                    </span>
+                    <span>DegreeSign Utils</span>
+                </a>
+                <p class="eyebrow">
+                    <span class="dot" aria-hidden="true"></span>
+                    Zero dependencies &middot; 54 helpers
+                </p>
+                <h1>
+                    The helpers you keep rewriting.<br>
+                    <span class="grad">Now one import.</span>
+                </h1>
+                <p class="lead">
+                    Numbers, arrays, forecasts, dates, objects, IP addresses, IDs
+                    and crypto for browser and Node.js. Every helper is typed,
+                    defensive and returns a safe fallback instead of throwing at
+                    your UI.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="#demo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                            <path d="m7 9 3 3-3 3M13 15h4"></path>
+                        </svg>
+                        Try the live demo
+                    </a>
+                    <a class="button ghost" href="#install">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v11m0 0 4-4m-4 4-4-4"></path>
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                        </svg>
+                        Install
+                    </a>
+                    <a class="button ghost" href="https://github.com/DegreeSign/ds_utils" target="_blank" rel="noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+                <a class="hero-proof" href="#case-study">
+                    <img src="coinexams-logo.svg" alt="" width="18" height="18">
+                    In production at CoinExams
+                </a>
+                <p class="hero-note">
+                    MIT &middot; browser + Node.js &middot; 15.2 KB minified &middot; 4.5 KB gzipped
+                </p>
+            </div>
+
+            <div class="console reveal" aria-label="Sample result from the package">
+                <div class="console-top">
+                    <span class="lights" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                    </span>
+                    <span class="console-title">series / 5 values</span>
+                    <span class="live">
+                        <i aria-hidden="true"></i>
+                        computed
+                    </span>
+                </div>
+                <div class="console-body">
+                    <p class="console-input">12.4, 14.9, 18.2, 21.6, 26.1</p>
+                    <div class="console-rows">
+                        <div><span>Sum</span><strong>93.2</strong></div>
+                        <div><span>Mean</span><strong>18.64</strong></div>
+                        <div><span>Max</span><strong>26.1</strong></div>
+                        <div class="console-next"><span>Next 3</span><strong>28.10 &middot; 30.70 &middot; 32.96</strong></div>
+                    </div>
+                </div>
+                <div class="console-chips">
+                    <span>TypeScript</span>
+                    <span>zero deps</span>
+                    <span>safe fallbacks</span>
+                    <span>4.5 KB gzip</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="shell stats reveal">
+            <div>
+                <strong>0</strong>
+                <span>runtime dependencies</span>
+            </div>
+            <div>
+                <strong>54</strong>
+                <span>typed helpers</span>
+            </div>
+            <div>
+                <strong>15.2 KB</strong>
+                <span>minified browser build</span>
+            </div>
+            <div>
+                <strong>4.5 KB</strong>
+                <span>gzipped</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="section band" id="why">
+            <div class="shell">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Why this exists</p>
+                    <h2>Stop maintaining the same helpers in every project.</h2>
+                    <p class="lead">
+                        Small utilities are easy to write once and expensive to keep.
+                        This package keeps the edge cases in one tested place.
+                    </p>
+                </div>
+                <div class="why-grid">
+                    <article class="why-item reveal">
+                        <span class="why-mark">01</span>
+                        <h3>No dependency tree.</h3>
+                        <p>Nothing extra to audit, upgrade or explain to your security team.</p>
+                    </article>
+                    <article class="why-item reveal">
+                        <span class="why-mark">02</span>
+                        <h3>No throwaway edge cases.</h3>
+                        <p>Empty arrays, bad numbers and invalid IPs return a safe fallback.</p>
+                    </article>
+                    <article class="why-item reveal">
+                        <span class="why-mark">03</span>
+                        <h3>No second API for Node.</h3>
+                        <p>The same import works in the browser and on the server.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="demo">
+            <div class="shell">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Live demo</p>
+                    <h2>Paste a series. Read the summary and the forecast.</h2>
+                    <p class="lead">
+                        The demo runs the real browser build in this page. Nothing
+                        is uploaded, and the bundle loads only when you press
+                        Analyse.
+                    </p>
+                </div>
+
+                <ol class="challenge reveal">
+                    <li><span>01</span> Paste a numeric series.</li>
+                    <li><span>02</span> Choose how many values to forecast.</li>
+                    <li><span>03</span> Read the summary and projection.</li>
+                </ol>
+
+                <div class="demo-option reveal">
+                    <label for="demo-steps">Forecast steps</label>
+                    <input id="demo-steps" type="number" min="1" max="5" step="1" value="3">
+                    <p>How many future values to project from the series, from 1 to 5.</p>
+                </div>
+
+                <div class="demo-window reveal" id="demo-card">
+                    <div class="demo-bar">
+                        <span class="lights" aria-hidden="true">
+                            <i></i><i></i><i></i>
+                        </span>
+                        <span class="demo-bar-title">
+                            demo / <span id="demo-badge">nothing loaded</span>
+                        </span>
+                        <span class="live">
+                            <i aria-hidden="true"></i>
+                            local
+                        </span>
+                    </div>
+                    <div class="demo-body">
+                        <div class="thread" id="demo-thread" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Demo output">
+                            <p class="thread-empty" id="demo-empty">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                    <path d="m7 9 3 3-3 3M13 15h4"></path>
+                                </svg>
+                                Paste a series of numbers, then press Analyse.
+                                The first run loads the 4.5 KB gzipped bundle.
+                            </p>
+                        </div>
+                        <aside class="demo-rail" aria-label="Session details">
+                            <p class="rail-label">Session</p>
+                            <div class="rail-row">
+                                <span>Runtime</span>
+                                <strong id="demo-runtime">browser UMD</strong>
+                            </div>
+                            <div class="rail-row">
+                                <span>Bundle</span>
+                                <strong>4.5 KB gzip</strong>
+                            </div>
+                            <div class="rail-row">
+                                <span>Values</span>
+                                <strong id="demo-values">-</strong>
+                            </div>
+                            <div class="rail-row">
+                                <span>Steps</span>
+                                <strong id="demo-steps-count">3</strong>
+                            </div>
+                            <p class="rail-label spaced">Forecast cap</p>
+                            <p class="rail-speed">3&times; max</p>
+                            <button class="rail-reset" id="demo-reset" type="button">
+                                Reset demo
+                            </button>
+                        </aside>
+                    </div>
+                    <div class="demo-controls">
+                        <p class="status" id="demo-status" role="status" aria-live="polite">
+                            Idle. Nothing loaded.
+                        </p>
+                        <progress id="demo-progress" max="100" value="0" aria-label="Progress" hidden></progress>
+                        <form class="demo-form" id="demo-form">
+                            <label class="sr-only" for="demo-input">Numeric series</label>
+                            <input id="demo-input" name="input" type="text" value="12.4, 14.9, 18.2, 21.6, 26.1" maxlength="280" autocomplete="off" placeholder="12.4, 14.9, 18.2">
+                            <button class="button ink" id="demo-send" type="submit">Analyse</button>
+                            <button class="button ghost" id="demo-stop" type="button" hidden>Stop</button>
+                        </form>
+                    </div>
+                </div>
+                <p class="warn">
+                    <strong>The first run loads 4.5 KB gzipped.</strong>
+                    The bundle is fetched from jsDelivr when you press Analyse.
+                    Later runs reuse it from the page cache.
+                </p>
+            </div>
+        </section>
+
+        <section class="section band" id="capabilities">
+            <div class="shell">
+                <div class="section-head reveal">
+                    <p class="eyebrow">What you get</p>
+                    <h2>One import. Every everyday helper.</h2>
+                    <p class="lead">
+                        Each card names a real export from the public API and the
+                        result it gives back.
+                    </p>
+                </div>
+                <div class="cards">
+                    <article class="card reveal">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 7h8M16 7h4M4 17h4M12 17h8"></path>
+                                <circle cx="14" cy="7" r="2"></circle>
+                                <circle cx="10" cy="17" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3>Totals and averages that never throw.</h3>
+                        <p>Empty arrays return 0, so a chart or a summary never breaks on a quiet day.</p>
+                        <div class="tags">
+                            <span>sumArr</span>
+                            <span>getMean</span>
+                            <span>getMax</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 18 10 12l4 4 6-8"></path>
+                                <path d="M15 8h5v5"></path>
+                            </svg>
+                        </div>
+                        <h3>Forecasts with a hard ceiling.</h3>
+                        <p>A robust trend projection, clamped to three times the period max and never below zero.</p>
+                        <div class="tags">
+                            <span>forecastNext</span>
+                            <span>forecastNextTotal</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                <path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path>
+                            </svg>
+                        </div>
+                        <h3>Dates without a date library.</h3>
+                        <p>ISO dates, invoice stamps and human formats from the same small set of helpers.</p>
+                        <div class="tags">
+                            <span>dateStandard</span>
+                            <span>fullDate</span>
+                            <span>tmUTC</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="4"></rect>
+                                <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+                            </svg>
+                        </div>
+                        <h3>Objects sorted and stored safely.</h3>
+                        <p>Sort nested records by a key, then stringify and restore them without surprises.</p>
+                        <div class="tags">
+                            <span>objSort</span>
+                            <span>storeObj</span>
+                            <span>restoreObj</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="8"></circle>
+                                <path d="M4 12h16M12 4c2.5 2.3 2.5 13.7 0 16M12 4c-2.5 2.3-2.5 13.7 0 16"></path>
+                            </svg>
+                        </div>
+                        <h3>IP addresses made comparable.</h3>
+                        <p>Mapped IPv6, CIDR checks and private-range detection with one canonical key.</p>
+                        <div class="tags">
+                            <span>ipCanonical</span>
+                            <span>ipRangeMatch</span>
+                            <span>ipPrivate</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>IDs and AES-GCM in one call.</h3>
+                        <p>Random identifiers, plus a PIN shuffle or AES-GCM encryption for stored text.</p>
+                        <div class="tags">
+                            <span>idRandLong</span>
+                            <span>idShuffle</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="flow">
+            <div class="shell">
+                <div class="section-head reveal">
+                    <p class="eyebrow">First run</p>
+                    <h2>One install. One import. Then it stays out of the way.</h2>
+                    <p class="lead">
+                        No configuration file, no postinstall step and no second
+                        package for TypeScript types.
+                    </p>
+                </div>
+                <div class="steps">
+                    <article class="step reveal">
+                        <span>01</span>
+                        <h3>Install</h3>
+                        <p>One command and zero runtime dependencies to download or audit.</p>
+                    </article>
+                    <article class="step reveal">
+                        <span>02</span>
+                        <h3>Import</h3>
+                        <p>One public entry with 54 helpers and 11 exported types that ship with the package.</p>
+                    </article>
+                    <article class="step reveal">
+                        <span>03</span>
+                        <h3>Ship</h3>
+                        <p>The browser build is 15.2 KB minified and 4.5 KB gzipped, cached after the first load.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section band" id="case-study">
+            <div class="shell case-grid">
+                <div class="case-copy reveal">
+                    <p class="eyebrow">Proof</p>
+                    <div class="case-lockup">
+                        <img src="coinexams-logo.svg" alt="CoinExams logo" width="38" height="38">
+                        <span>CoinExams</span>
+                    </div>
+                    <h2>Running inside a production crypto platform.</h2>
+                    <p class="lead">
+                        CoinExams is a live crypto utility comparison platform. It
+                        ships DegreeSign Utils in its production web app for the
+                        everyday numeric work behind its data screens.
+                    </p>
+                    <ul class="case-points">
+                        <li><span>Use</span> Everyday numeric helpers in a production web app.</li>
+                        <li><span>Result</span> One shared API instead of project-local copies.</li>
+                        <li><span>Ship</span> Zero runtime dependencies to carry through the build.</li>
+                    </ul>
+                    <div class="case-actions">
+                        <a class="button ink" href="https://coinexams.com" target="_blank" rel="noreferrer">
+                            Visit CoinExams
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <span class="case-meta">Production site: coinexams.com</span>
+                    </div>
+                </div>
+                <div class="case-visual reveal">
+                    <div class="case-panel">
+                        <img src="coinexams-logo.svg" alt="" width="64" height="64">
+                        <p class="case-domain">coinexams.com</p>
+                        <p class="case-caption">
+                            CoinExams uses the package in its production web app.
+                            No screenshots are reproduced here.
+                        </p>
+                    </div>
+                    <span class="case-chip">
+                        <i aria-hidden="true"></i>
+                        in production
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="specs">
+            <div class="shell">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Specs</p>
+                    <h2>Two builds. One API. No hidden runtime.</h2>
+                    <p class="lead">
+                        Both builds expose the same helpers, with the formats their
+                        platform expects.
+                    </p>
+                </div>
+                <div class="spec-grid">
+                    <article class="card spec-card reveal">
+                        <div class="spec-top">
+                            <h3>Browser</h3>
+                            <span class="badge soft">UMD</span>
+                        </div>
+                        <p>Drop it into a script tag or import it from a CDN. The global is <code>dsUtils</code>.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Entry</th>
+                                        <th scope="col">Types</th>
+                                        <th scope="col">Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>dist/browser/degreesign.min.js</code></td>
+                                        <td class="yes">Included</td>
+                                        <td>15.2 KB min / 4.5 KB gzip</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="fine">
+                            Loaded once and cached. The showcase demo fetches this build on demand.
+                        </p>
+                    </article>
+                    <article class="card spec-card reveal">
+                        <div class="spec-top">
+                            <h3>Node.js</h3>
+                            <span class="badge">CommonJS</span>
+                        </div>
+                        <p>Require or import the Node entry. The same names and the same fallbacks.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Entry</th>
+                                        <th scope="col">Types</th>
+                                        <th scope="col">Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>dist/node/degreesign.node.min.js</code></td>
+                                        <td class="yes">Included</td>
+                                        <td>15.1 KB min</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="fine">
+                            Type declarations ship at <code>dist/index.d.ts</code>.
+                        </p>
+                    </article>
+                </div>
+                <div class="straight reveal">
+                    <h3>Straight talk.</h3>
+                    <p>
+                        This is a utility layer, not a framework. It does not fetch
+                        data, manage state or render UI, and its forecast is a
+                        bounded trend projection rather than a predictive model.
+                        With fewer than two points the forecast falls back to the
+                        mean, and a positive series is capped at three times its
+                        max.
+                    </p>
+                </div>
+                <details class="specs reveal">
+                    <summary>Technical details</summary>
+                    <div class="limits">
+                        <div class="limit-card">
+                            <h3>Limits and budget</h3>
+                            <ul>
+                                <li><span>Runtime dependencies</span><strong>0</strong></li>
+                                <li><span>Helpers</span><strong>54</strong></li>
+                                <li><span>Browser bundle</span><strong>15.2 KB min</strong></li>
+                                <li><span>Browser bundle, gzip</span><strong>4.5 KB</strong></li>
+                            </ul>
+                        </div>
+                        <div class="limit-card">
+                            <h3>Documented bounds</h3>
+                            <ul>
+                                <li><span>Forecast cap</span><strong>3&times; period max</strong></li>
+                                <li><span>Forecast floor</span><strong>0</strong></li>
+                                <li><span>IP chain</span><strong>64 addresses</strong></li>
+                                <li><span>Short random ID</span><strong>32 characters</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="section band" id="architecture">
+            <div class="shell arch-grid">
+                <div class="arch-copy reveal">
+                    <p class="eyebrow">Architecture</p>
+                    <h2>No black box.</h2>
+                    <p class="lead">
+                        Every module and every helper sits on one offline HTML
+                        page: the public entry, the array and forecast core, the
+                        platform helpers and the types. Read it before you ship it.
+                    </p>
+                    <ul class="arch-points">
+                        <li><span>01</span> Public entry and exported API</li>
+                        <li><span>02</span> Arrays, statistics and forecasting</li>
+                        <li><span>03</span> Numbers, time and objects</li>
+                        <li><span>04</span> IP, IDs and async helpers</li>
+                        <li><span>05</span> Shared types and build output</li>
+                    </ul>
+                    <a class="button primary arch-button" href="architecture.html" target="_blank" rel="noreferrer">
+                        Open the full architecture
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <p class="arch-note">
+                        Opens in a new tab. One self-contained HTML file.
+                        <a href="https://github.com/DegreeSign/ds_utils" target="_blank" rel="noreferrer">Browse the source</a>.
+                    </p>
+                </div>
+                <a class="arch-preview reveal" href="architecture.html" target="_blank" rel="noreferrer" aria-label="Open the full architecture in a new tab">
+                    <div class="arch-top">
+                        <span class="arch-dot" aria-hidden="true"></span>
+                        <span>code structure</span>
+                        <span>full map</span>
+                    </div>
+                    <div class="arch-bands">
+                        <div class="arch-band">
+                            <span>Public entry</span>
+                            <small>index.ts and exported names</small>
+                        </div>
+                        <div class="arch-band">
+                            <span>Arrays and forecasting</span>
+                            <small>arrays.ts</small>
+                        </div>
+                        <div class="arch-band">
+                            <span>Numbers, time and objects</span>
+                            <small>numbers.ts, time.ts, objects.ts</small>
+                        </div>
+                        <div class="arch-band">
+                            <span>IP, IDs and async</span>
+                            <small>ip.ts, ids.ts, api.ts</small>
+                        </div>
+                        <div class="arch-band">
+                            <span>Types and build</span>
+                            <small>types.ts, dist/</small>
+                        </div>
+                    </div>
+                    <div class="arch-foot">
+                        <span>Open full architecture</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="install">
+            <div class="shell install-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Install</p>
+                    <h2>One command to the first result.</h2>
+                    <p class="lead">
+                        Install the package, import the names you call and keep the
+                        rest out of the file. The browser and Node builds expose
+                        the same API.
+                    </p>
+                    <div class="cmd">
+                        <code>npm install @degreesign/utils</code>
+                        <button type="button" id="copy-install" data-copy="npm install @degreesign/utils">
+                            Copy
+                        </button>
+                    </div>
+                    <p class="fine">
+                        The first import loads only the package. There is no
+                        postinstall step and no network call after installation.
+                    </p>
+                    <div class="tags">
+                        <span>Browser</span>
+                        <span>Node.js</span>
+                        <span>TypeScript</span>
+                        <span>React, Vue, Svelte</span>
+                    </div>
+                </div>
+                <pre class="code reveal"><code><span class="tok-key">import</span> { <span class="tok-var">sumArr</span>, <span class="tok-var">getMean</span>, <span class="tok-var">addCom</span>, <span class="tok-var">forecastNext</span> } <span class="tok-key">from</span> <span class="tok-str">"@degreesign/utils"</span>;
+
+<span class="tok-key">const</span> series = [<span class="tok-num">12.4</span>, <span class="tok-num">14.9</span>, <span class="tok-num">18.2</span>, <span class="tok-num">21.6</span>, <span class="tok-num">26.1</span>];
+
+<span class="tok-key">const</span> total = <span class="tok-fn">addCom</span>(<span class="tok-fn">sumArr</span>(series));
+<span class="tok-key">const</span> mean = <span class="tok-fn">getMean</span>(series);
+<span class="tok-key">const</span> next = <span class="tok-fn">forecastNext</span>({
+    currentPeriod: series,
+    steps: <span class="tok-num">3</span>,
+});
+
+<span class="tok-comment">// total "93.2" · mean 18.64 · next [28.1, 30.7, 32.96]</span></code></pre>
+            </div>
+        </section>
+
+        <section class="section band" id="faq">
+            <div class="shell">
+                <div class="section-head reveal">
+                    <p class="eyebrow">FAQ</p>
+                    <h2>The questions you are about to ask.</h2>
+                    <p class="lead">
+                        Direct answers about the build, the edge cases and the
+                        limits.
+                    </p>
+                </div>
+                <div class="faq-grid">
+                    <article class="faq-item reveal">
+                        <h3>What is @degreesign/utils?</h3>
+                        <p>It is a zero-dependency TypeScript utility SDK with 54 helpers for numbers, arrays, statistics, forecasting, dates, objects, IP addresses, IDs and crypto, released under the MIT licence.</p>
+                    </article>
+                    <article class="faq-item reveal">
+                        <h3>Does it work in the browser and Node.js?</h3>
+                        <p>Yes. It ships a UMD browser build that exposes the global dsUtils and a CommonJS build for Node.js, with TypeScript declarations for both.</p>
+                    </article>
+                    <article class="faq-item reveal">
+                        <h3>Does it add dependencies to my project?</h3>
+                        <p>No. There are zero runtime dependencies. The browser bundle is 15.2 KB minified and 4.5 KB gzipped.</p>
+                    </article>
+                    <article class="faq-item reveal">
+                        <h3>Can I import only the helpers I need?</h3>
+                        <p>Yes. Every helper is a named export, so you import the names you call and leave the rest out.</p>
+                    </article>
+                    <article class="faq-item reveal">
+                        <h3>What happens with invalid input?</h3>
+                        <p>The helpers return a safe fallback instead of throwing: an empty array sums to 0, an invalid IP becomes an empty string and a forecast with fewer than two points falls back to the mean.</p>
+                    </article>
+                    <article class="faq-item reveal">
+                        <h3>What does it not do?</h3>
+                        <p>It is not a framework, an HTTP client or a state manager. Its forecast is a bounded trend projection, not a predictive model.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta" id="start">
+            <div class="shell cta-inner reveal">
+                <p class="eyebrow">Start here</p>
+                <h2>One import. Every everyday helper.</h2>
+                <p class="lead">
+                    Replace the copies in your project with 54 typed helpers, zero
+                    runtime dependencies and a 4.5 KB gzipped browser build.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="#install">Get the install command</a>
+                    <a class="button ghost" href="#demo">Try the demo</a>
+                </div>
+                <p class="fine">
+                    MIT &middot; browser + Node.js &middot; 15.2 KB minified &middot; 4.5 KB gzipped
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="shell footer-inner">
+            <div>
+                <a class="brand" href="#top">DegreeSign Utils</a>
+                <p>The everyday helpers you keep rewriting, in one zero-dependency import.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#demo">Demo</a>
+                <a href="#faq">FAQ</a>
+                <a href="architecture.html" target="_blank" rel="noreferrer">Architecture</a>
+                <a href="https://github.com/DegreeSign/ds_utils" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://www.npmjs.com/package/@degreesign/utils" target="_blank" rel="noreferrer">npm</a>
+                <a href="https://github.com/DegreeSign/ds_utils/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
+            </div>
+        </div>
+        <div class="shell footer-base">
+            <span><img class="version-badge" src="https://img.shields.io/npm/v/@degreesign/utils.svg" alt="npm version"></span>
+            <span>MIT &middot; browser + Node.js</span>
+        </div>
+    </footer>
+
+    <nav class="floating-menu" aria-label="Primary">
+        <div class="floating-track">
+            <a class="float-button is-selected" href="#top" data-target="#top" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m4 11 8-7 8 7"></path>
+                    <path d="M6 10v9h12v-9"></path>
+                </svg>
+                <span class="float-label">Overview</span>
+            </a>
+            <a class="float-button" href="#why" data-target="#why">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+                <span class="float-label">Why</span>
+            </a>
+            <a class="float-button" href="#demo" data-target="#demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="m7 9 3 3-3 3M13 15h4"></path>
+                </svg>
+                <span class="float-label">Demo</span>
+            </a>
+            <a class="float-button" href="#capabilities" data-target="#capabilities">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7h8M16 7h4M4 17h4M12 17h8"></path>
+                    <circle cx="14" cy="7" r="2"></circle>
+                    <circle cx="10" cy="17" r="2"></circle>
+                </svg>
+                <span class="float-label">What you get</span>
+            </a>
+            <a class="float-button" href="#specs" data-target="#specs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5"></path>
+                    <path d="m3 16 9 5 9-5"></path>
+                </svg>
+                <span class="float-label">Specs</span>
+            </a>
+            <a class="float-button" href="#architecture" data-target="#architecture">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="7" height="6" rx="1"></rect>
+                    <rect x="14" y="4" width="7" height="6" rx="1"></rect>
+                    <rect x="8.5" y="15" width="7" height="6" rx="1"></rect>
+                    <path d="M6.5 10v2h11v-2M12 12v3"></path>
+                </svg>
+                <span class="float-label">Architecture</span>
+            </a>
+            <a class="float-button" href="#install" data-target="#install">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v11m0 0 4-4m-4 4-4-4"></path>
+                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                </svg>
+                <span class="float-label">Install</span>
+            </a>
+        </div>
+    </nav>
+
+    <script defer src="./showcase.js"></script>
+</body>
+</html>
